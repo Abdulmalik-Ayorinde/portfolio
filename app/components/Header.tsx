@@ -35,8 +35,8 @@ export default function Header() {
       <div className="container-v2 flex items-center justify-between gap-6 py-6">
         <Link href="/" className="flex flex-col gap-1 no-underline">
           <span className="text-xl font-medium text-white leading-[22px]">Abdulmalik Ayorinde</span>
-          <span className="text-[11px] font-normal text-white uppercase tracking-[0.05em] leading-4 opacity-70">
-            Full Stack Engineer · Digital Builder
+          <span className="font-mono text-[12px] font-normal text-white leading-4 opacity-55">
+            full-stack engineer
           </span>
         </Link>
 

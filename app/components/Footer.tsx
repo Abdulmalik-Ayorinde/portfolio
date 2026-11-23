@@ -2,9 +2,9 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1A1A1A] pt-[100px] pb-10 overflow-hidden">
+    <footer className="bg-[#101010] border-t border-[rgba(255,255,255,0.1)] pt-[90px] pb-8">
       <div className="container-v2">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-[100px]">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-[80px]">
           {/* Left: Headline + Socials */}
           <div className="max-w-[420px]">
             <h2 className="text-[clamp(24px,7vw,40px)] font-medium leading-[1.2] text-white tracking-[-0.02em]">
@@ -69,11 +69,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Watermark */}
-        <div className="w-full text-left">
-          <span className="block w-full whitespace-nowrap text-[clamp(20px,9.85vw,145px)] font-normal leading-[1] text-[rgba(255,255,255,0.32)] opacity-70 tracking-[-0.02em]">
-            Abdulmalik Ayorinde
-          </span>
+        {/* Bottom bar */}
+        <div className="flex flex-col sm:flex-row justify-between gap-3 pt-6 border-t border-[rgba(255,255,255,0.1)] font-mono text-[12px] text-[rgba(255,255,255,0.45)]">
+          <span>© {new Date().getFullYear()} Abdulmalik Ayorinde</span>
+          <span>built with Next.js · Tailwind</span>
         </div>
       </div>
     </footer>
