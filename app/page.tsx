@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollReveal from './components/ScrollReveal'
 import ProjectRow from './components/ProjectRow'
+import JsonLd from './components/JsonLd'
+import { site, absoluteUrl } from './data/site'
 import { getFeaturedProjects, getProjectBySlug, projects } from './data/projects'
 
 function Label({ children }: { children: ReactNode }) {
@@ -37,8 +39,36 @@ export default function Home() {
     ],
   ]
 
+  const personLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': absoluteUrl('/#person'),
+        name: site.name,
+        url: site.url,
+        jobTitle: site.jobTitle,
+        description: site.description,
+        email: `mailto:${site.email}`,
+        image: absoluteUrl('/me/Serious%20Portrait%20on%20Yellow%20Background.png'),
+        sameAs: site.sameAs,
+        knowsAbout: site.knowsAbout,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': absoluteUrl('/#website'),
+        url: site.url,
+        name: site.name,
+        description: site.description,
+        author: { '@id': absoluteUrl('/#person') },
+        inLanguage: 'en',
+      },
+    ],
+  }
+
   return (
     <>
+      <JsonLd data={personLd} />
       <Header />
       <ScrollReveal />
 

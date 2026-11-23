@@ -72,7 +72,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row justify-between gap-3 pt-6 border-t border-[rgba(255,255,255,0.1)] font-mono text-[12px] text-[rgba(255,255,255,0.45)]">
           <span>© {new Date().getFullYear()} Abdulmalik Ayorinde</span>
-          <span>built with Next.js · Tailwind</span>
+          {/* <span>built with Next.js · Tailwind</span> */}
         </div>
       </div>
     </footer>

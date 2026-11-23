@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import { site, ogImage } from './data/site'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -9,15 +10,55 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Abdulmalik Ayorinde — Full Stack Engineer',
-  description: 'Full Stack Software Engineer with 5+ years building scalable applications. React, Node.js, React Native specialist. 300+ students trained, 50+ job placements.',
-  keywords: ['Full Stack Developer', 'Software Engineer', 'React', 'Node.js', 'React Native', 'Nigeria', 'Lagos', 'TypeScript', 'AI', 'LLM'],
-  authors: [{ name: 'Abdulmalik Ayorinde' }],
-  openGraph: {
-    title: 'Abdulmalik Ayorinde — Full Stack Engineer',
-    description: 'Building scalable SaaS applications and management systems',
-    type: 'website',
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s — ${site.name}`,
   },
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    'Abdulmalik Ayorinde',
+    'Full Stack Engineer',
+    'Software Engineer',
+    'React Developer',
+    'Node.js Developer',
+    'React Native Developer',
+    'Next.js',
+    'TypeScript',
+    'LLM agents',
+    'Nigeria',
+    'Remote',
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: site.locale,
+    images: [ogImage('home', site.title)],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.title,
+    description: site.description,
+    images: [ogImage('home', site.title)],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
+  formatDetection: { telephone: false },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#101010',
+  colorScheme: 'dark',
 }
 
 export default function RootLayout({

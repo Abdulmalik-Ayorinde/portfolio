@@ -9,6 +9,8 @@ import { typeLabel } from '../../components/ProjectRow'
 import { getProjectBySlug, getAllSlugs, projects } from '../../data/projects'
 import { getDiagrams } from '../../data/diagrams'
 import { DiagramFigure } from '../../components/Diagram'
+import JsonLd from '../../components/JsonLd'
+import { site, absoluteUrl, ogImage } from '../../data/site'
 
 interface Props {
   params: { slug: string }
@@ -23,9 +25,31 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!project) {
     return { title: 'Project Not Found' }
   }
+  const url = `/projects/${project.slug}`
+  const title = `${project.title}: ${project.category} case study`
+  const image = ogImage(project.slug, `${project.title} case study by ${site.name}`)
   return {
-    title: `${project.title} | Abdulmalik Ayorinde`,
+    title,
     description: project.description,
+    keywords: [project.title, project.category, ...project.tech],
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      siteName: site.name,
+      locale: site.locale,
+      title: `${title} — ${site.name}`,
+      description: project.description,
+      authors: [site.name],
+      tags: project.tech,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} — ${site.name}`,
+      description: project.description,
+      images: [image],
+    },
   }
 }
 
@@ -130,8 +154,38 @@ export default function ProjectPage({ params }: Props) {
     ['type', typeLabel[project.type]],
   ]
 
+  const pageUrl = absoluteUrl(`/projects/${project.slug}`)
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${pageUrl}#work`,
+        name: project.title,
+        headline: `${project.title}: ${project.category} case study`,
+        description: project.description,
+        url: pageUrl,
+        image: absoluteUrl(`/og/${project.slug}.png`),
+        genre: project.category,
+        keywords: project.tech.join(', '),
+        dateCreated: cs.year.split('-')[0],
+        author: { '@type': 'Person', name: site.name, url: site.url },
+        ...(project.link ? { sameAs: project.link } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: absoluteUrl('/projects') },
+          { '@type': 'ListItem', position: 3, name: project.title, item: pageUrl },
+        ],
+      },
+    ],
+  }
+
   return (
     <>
+      <JsonLd data={ld} />
       <Header />
       <ScrollReveal />
 

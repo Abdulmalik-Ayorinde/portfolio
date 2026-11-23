@@ -1,14 +1,34 @@
+import type { Metadata } from 'next'
 import Header from '../components/Header'
+import { site, ogImage } from '../data/site'
 import Footer from '../components/Footer'
 import ScrollReveal from '../components/ScrollReveal'
 import ProjectRow, { typeLabel } from '../components/ProjectRow'
 import ProjectFilter from '../components/ProjectFilter'
 import { projects, type Project } from '../data/projects'
 
-export const metadata = {
-  title: 'Projects | Abdulmalik Ayorinde — Full Stack Engineer',
-  description:
-    'Web, mobile and backend projects by Abdulmalik Ayorinde: what I built, how I approached each problem, and what it changed.',
+const description =
+  'Web, mobile and backend projects by Abdulmalik Ayorinde: payments, POS, rental, learning and AI systems, each with a write-up of the problem, the approach and the result.'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description,
+  alternates: { canonical: '/projects' },
+  openGraph: {
+    type: 'website',
+    url: '/projects',
+    siteName: site.name,
+    locale: site.locale,
+    title: `Projects — ${site.name}`,
+    description,
+    images: [ogImage('projects', `Projects by ${site.name}`)],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `Projects — ${site.name}`,
+    description,
+    images: [ogImage('projects', `Projects by ${site.name}`)],
+  },
 }
 
 export default function ProjectsPage() {
